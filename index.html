@@ -14,8 +14,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Malatya Çekici">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="Malatya Oto Çekici.jpg">
-    <link rel="apple-touch-icon" href="Malatya Oto Çekici.jpg">
+    <link rel="icon" href="Malatya Oto Çekici.png">
+    <link rel="apple-touch-icon" href="Malatya Oto Çekici.png">
 
     <link rel="preload" as="video" href="ana-sayfa-1.mp4" fetchpriority="high" type="video/mp4">
 
@@ -138,7 +138,7 @@
             background: transparent;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
-            padding: 15px 5%;
+            padding: 12px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -151,8 +151,16 @@
             border-bottom: none;
         }
 
-        .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 1; }
-        .site-logo { height: 68px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.75)); }
+        .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 1; }
+        .site-logo {
+            height: 95px; width: auto; object-fit: contain; flex-shrink: 0;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.75));
+        } /* MASAÜSTÜ SOL ARAÇ BOYUTU */
+        .site-logo-right {
+            height: 115px; width: auto; object-fit: contain; flex-shrink: 0;
+            transform: scaleX(-1);
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.75));
+        } /* MASAÜSTÜ SAĞA BAKAN ARAÇ BOYUTU */
         .logo-text-desktop { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.5px; display: block; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
         .logo-text-desktop span { 
             color: var(--taxi-yellow); font-weight: 900; text-transform: uppercase;
@@ -350,17 +358,19 @@
         footer { background: rgba(0, 0, 0, 0.85); padding: 50px 10%; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
 
         @media (max-width: 768px) {
-            header { padding: 10px 5px; } 
-            .site-logo { height: 42px; }
-            .logo { gap: 4px; }
+            header { padding: 8px 6px; } 
+            .site-logo { height: 60px; } /* MOBİL SOL ARAÇ BOYUTU */
+            .site-logo-right { height: 76px; } /* MOBİL SAĞA BAKAN BÜYÜK ARAÇ BOYUTU */
+            .logo { gap: 5px; }
             .logo-text-desktop { display: none; }
             .logo-text-mobile { 
-                display: flex; align-items: center; gap: 6px; text-align: left;
+                display: flex; align-items: center; gap: 5px; text-align: left;
                 line-height: 1.15; letter-spacing: -0.3px; text-shadow: 0 2px 8px rgba(0,0,0,0.9);
             }
-            .logo-col-yellow { color: var(--taxi-yellow); font-weight: 900; font-size: 0.85rem; }
-            .logo-col-white { color: #fff; font-weight: 700; font-size: 0.75rem; }
-            .status-active { font-size: 0.6rem; padding: 5px 8px; gap: 4px; }
+            .logo-col-yellow { color: var(--taxi-yellow); font-weight: 900; font-size: 0.82rem; }
+            .logo-col-white { color: #fff; font-weight: 700; font-size: 0.72rem; }
+            .status-active { font-size: 0.58rem; padding: 5px 7px; gap: 4px; }
+            .status-dot { width: 9px; height: 9px; }
             
             .hero { height: 94vh; }
             .hero-main-content { transform: translateY(-3vh); } 
@@ -431,7 +441,7 @@
 
     <header>
         <div class="logo">
-            <img src="Malatya Oto Çekici.jpg" alt="Malatya Oto Çekici ve Oto Kurtarma Logo" class="site-logo" id="main-logo" crossorigin="anonymous">
+            <img src="Malatya Oto Çekici.png" alt="Malatya Oto Çekici Logo" class="site-logo">
             <div class="logo-text-desktop">
                 <span>MALATYA OTO ÇEKİCİ</span> Cihan Çapar
             </div>
@@ -439,6 +449,7 @@
                 <div class="logo-col-yellow">MALATYA<br>OTO ÇEKİCİ</div>
                 <div class="logo-col-white">Cihan<br>Çapar</div>
             </div>
+            <img src="Malatya Oto Çekici.png" alt="Malatya Oto Çekici Araç" class="site-logo-right">
         </div>
         <div class="status-active" aria-label="Çekici Ekibi Şu An Aktif"><span class="status-dot"></span> ÇEKİCİ AKTİF</div>
     </header>
@@ -590,51 +601,6 @@
         });
 
         document.addEventListener("DOMContentLoaded", function() {
-            
-            // JAVASCRIPT CHROMA-KEY (Logonun Orijinal Renklerini Bozmadan Sadece Beyaz Arkaplanını Siler)
-            const siteLogo = document.getElementById('main-logo');
-            if (siteLogo) {
-                const removeWhiteBg = function() {
-                    if (siteLogo.getAttribute('data-processed')) return;
-                    try {
-                        const canvas = document.createElement('canvas');
-                        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                        canvas.width = siteLogo.naturalWidth || siteLogo.width;
-                        canvas.height = siteLogo.naturalHeight || siteLogo.height;
-                        if(canvas.width === 0) return; 
-                        
-                        ctx.drawImage(siteLogo, 0, 0, canvas.width, canvas.height);
-                        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                        const data = imgData.data;
-                        
-                        for (let i = 0; i < data.length; i += 4) {
-                            const r = data[i], g = data[i + 1], b = data[i + 2];
-                            if (r > 200 && g > 200 && b > 200) {
-                                const maxDiff = Math.max(Math.abs(r - g), Math.abs(g - b), Math.abs(r - b));
-                                if(maxDiff < 25) { 
-                                    const avg = (r + g + b) / 3;
-                                    if (avg > 230) {
-                                        data[i + 3] = 0; 
-                                    } else {
-                                        data[i + 3] = Math.round(((230 - avg) / 30) * 255); 
-                                    }
-                                }
-                            }
-                        }
-                        ctx.putImageData(imgData, 0, 0);
-                        siteLogo.src = canvas.toDataURL(); 
-                        siteLogo.setAttribute('data-processed', 'true');
-                    } catch (e) {
-                        console.warn("Logo arka plan temizleme hatası:", e);
-                    }
-                };
-
-                if (siteLogo.complete) {
-                    removeWhiteBg();
-                } else {
-                    siteLogo.addEventListener('load', removeWhiteBg);
-                }
-            }
 
             function loop(s, t) {
                 const el = document.querySelectorAll(s); let i = 0;
