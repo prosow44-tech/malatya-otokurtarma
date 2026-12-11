@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://www.malatya-otoçekici.com/sitemap.xm
-l
