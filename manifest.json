@@ -1,13 +1,13 @@
 {
-  "name": "Malatya VIP Ulaşım",
-  "short_name": "VIP Ulaşım",
+  "name": "Malatya Oto Çekici",
+  "short_name": "Malatya Çekici",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#ffca08",
   "icons": [
     {
-      "src": "Malatya Taksi.jpg",
+      "src": "Malatya Oto Çekici.jpg",
       "sizes": "192x192 512x512 1024x1024",
       "type": "image/jpeg",
       "purpose": "any maskable"
