@@ -14,8 +14,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Malatya Çekici">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="Malatya Oto Çekici.png">
-    <link rel="apple-touch-icon" href="Malatya Oto Çekici.png">
+    <link rel="icon" href="Malatya Oto Çekici.jpg">
+    <link rel="apple-touch-icon" href="Malatya Oto Çekici.jpg">
 
     <link rel="preload" as="video" href="ana-sayfa-1.mp4" fetchpriority="high" type="video/mp4">
 
@@ -146,18 +146,20 @@
             top: 6px;
             left: 0;
             width: 100%;
+            max-width: 100vw;
+            overflow: hidden;
             box-sizing: border-box;
             z-index: 1000;
             border-bottom: none;
         }
 
-        .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 1; }
+        .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 1; min-width: 0; }
         .site-logo {
-            height: 95px; width: auto; object-fit: contain; flex-shrink: 0;
+            height: 82px; width: auto; object-fit: contain; flex-shrink: 0;
             filter: drop-shadow(0 2px 8px rgba(0,0,0,0.75));
         } /* MASAÜSTÜ SOL ARAÇ BOYUTU */
         .site-logo-right {
-            height: 115px; width: auto; object-fit: contain; flex-shrink: 0;
+            height: 98px; width: auto; object-fit: contain; flex-shrink: 0;
             transform: scaleX(-1);
             filter: drop-shadow(0 2px 8px rgba(0,0,0,0.75));
         } /* MASAÜSTÜ SAĞA BAKAN ARAÇ BOYUTU */
@@ -359,18 +361,19 @@
 
         @media (max-width: 768px) {
             header { padding: 8px 6px; } 
-            .site-logo { height: 60px; } /* MOBİL SOL ARAÇ BOYUTU */
-            .site-logo-right { height: 76px; } /* MOBİL SAĞA BAKAN BÜYÜK ARAÇ BOYUTU */
-            .logo { gap: 5px; }
+            .site-logo { height: 48px; } /* MOBİL SOL ARAÇ BOYUTU */
+            .site-logo-right { height: 58px; } /* MOBİL SAĞA BAKAN BÜYÜK ARAÇ BOYUTU */
+            .logo { gap: 4px; }
             .logo-text-desktop { display: none; }
             .logo-text-mobile { 
-                display: flex; align-items: center; gap: 5px; text-align: left;
+                display: flex; align-items: center; gap: 4px; text-align: left;
                 line-height: 1.15; letter-spacing: -0.3px; text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+                flex-shrink: 0;
             }
-            .logo-col-yellow { color: var(--taxi-yellow); font-weight: 900; font-size: 0.82rem; }
-            .logo-col-white { color: #fff; font-weight: 700; font-size: 0.72rem; }
-            .status-active { font-size: 0.58rem; padding: 5px 7px; gap: 4px; }
-            .status-dot { width: 9px; height: 9px; }
+            .logo-col-yellow { color: var(--taxi-yellow); font-weight: 900; font-size: 0.78rem; }
+            .logo-col-white { color: #fff; font-weight: 700; font-size: 0.68rem; }
+            .status-active { font-size: 0.56rem; padding: 4px 7px; gap: 4px; }
+            .status-dot { width: 8px; height: 8px; }
             
             .hero { height: 94vh; }
             .hero-main-content { transform: translateY(-3vh); } 
@@ -441,7 +444,7 @@
 
     <header>
         <div class="logo">
-            <img src="Malatya Oto Çekici.png" alt="Malatya Oto Çekici Logo" class="site-logo">
+            <img src="Malatya Oto Çekici.jpg" alt="Malatya Oto Çekici" class="site-logo">
             <div class="logo-text-desktop">
                 <span>MALATYA OTO ÇEKİCİ</span> Cihan Çapar
             </div>
@@ -449,7 +452,7 @@
                 <div class="logo-col-yellow">MALATYA<br>OTO ÇEKİCİ</div>
                 <div class="logo-col-white">Cihan<br>Çapar</div>
             </div>
-            <img src="Malatya Oto Çekici.png" alt="Malatya Oto Çekici Araç" class="site-logo-right">
+            <img src="Malatya Oto Çekici.jpg" alt="" aria-hidden="true" class="site-logo-right">
         </div>
         <div class="status-active" aria-label="Çekici Ekibi Şu An Aktif"><span class="status-dot"></span> ÇEKİCİ AKTİF</div>
     </header>
